@@ -13,10 +13,7 @@ October CMS 4.4.15، والبلجن 1.0.1.
 الصور موجودة في `docs/images/`، والملف بيشاور عليها بالاسم، فالصفحة تفتح صح على GitHub
 وفي الـPDF المطبوع.
 
-- `2-backend.png` — لوحة تحكم October بعد تسجيل الدخول.
-- `3-settings.png` — صفحة إعدادات Whats360 Order Alerts.
-- `4-messages.png` — سجل الرسائل وفيه أوردر حقيقي.
-- `5-orders.png` — قائمة أوردرات Shopaholic وفيه نفس الأوردر.
+- `settings.png` — صفحة إعدادات Whats360 Order Alerts.
 
 ## البلجن بيعمل إيه
 
@@ -62,7 +59,7 @@ October CMS 4.4.15، والبلجن 1.0.1.
 افتح **Settings ← Misc ← Whats360 Order Alerts**. الصفحة فورم واحد فيه أربع بلوكات:
 الاتصال، التسليم، الأحداث، والرسائل + خريطة الحالات.
 
-![إعدادات Whats360 Order Alerts](../images/3-settings.png)
+![إعدادات Whats360 Order Alerts](../images/settings.png)
 
 ### الاتصال
 
@@ -147,7 +144,6 @@ refunded=order_refunded
 
 ## الأوردر اللي عمل الصف في السجل
 
-![أوردرات Shopaholic](../images/5-orders.png)
 
 `WA-261214-174050` أوردر حقيقي في Shopaholic على نسخة الاختبار: حالته **New**، والتليفون
 هو رقم العميل (اتقنّع في الصورة)، والإجمالي `1499`. التليفون ده هو اللي الرسالة بتروح له،
@@ -155,7 +151,6 @@ refunded=order_refunded
 
 ## سجل الرسائل
 
-![سجل رسائل Whats360](../images/4-messages.png)
 
 كل إشعار البلجن بيحطه في الطابور بيبقى صف هنا، اتبعت أو ما اتبعتش. الأعمدة:
 

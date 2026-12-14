@@ -8,10 +8,7 @@ screenshots come from runs at `https://w360oct.alwaysdata.net/october` (plugin 1
 Screenshots live in `docs/images/` and are referenced by file name, so the same page works
 on GitHub and in the printed PDF.
 
-- `2-backend.png` — the October backend after signing in.
-- `3-settings.png` — the Whats360 Order Alerts settings screen.
-- `4-messages.png` — the Whats360 Message Log with a real order in it.
-- `5-orders.png` — the Shopaholic order list showing the same order.
+- `settings.png` — the Whats360 Order Alerts settings screen.
 
 ## What the plugin does
 
@@ -57,7 +54,7 @@ The plugin creates one table, `whats360_order_alerts_messages`, which holds the 
 Open **Settings → Misc → Whats360 Order Alerts**. The screen is one form with four blocks:
 Connection, Delivery, Events, and Messages + the status map.
 
-![Whats360 Order Alerts settings](../images/3-settings.png)
+![Whats360 Order Alerts settings](../images/settings.png)
 
 ### Connection
 
@@ -143,14 +140,12 @@ refunded=order_refunded
 
 ## The order that produced the log entry
 
-![Shopaholic orders](../images/5-orders.png)
 
 `WA-261214-174050` is a real Shopaholic order on the test copy: status **New**, the
 customer's phone (masked in the screenshot), and total `1499`. The phone is what the message goes to, taken from the order's `phone` property.
 
 ## The message log
 
-![Whats360 message log](../images/4-messages.png)
 
 Every alert the plugin queues is one row here, whether it was sent or not. The columns:
 

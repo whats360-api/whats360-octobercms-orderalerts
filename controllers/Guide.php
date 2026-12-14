@@ -9,6 +9,8 @@ use Backend\Classes\Controller;
  */
 class Guide extends Controller
 {
+    public $requiredPermissions = ['whats360.order_alerts.manage'];
+
     public $pageTitle = 'دليل Whats360 Order Alerts';
 
     public function __construct()
