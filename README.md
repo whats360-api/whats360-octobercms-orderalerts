@@ -10,7 +10,7 @@ Sends order notifications through the connected Whats360 device. It owns the set
 
 ## Requirements
 
-October CMS 4.4, PHP 8.2 or newer, and outbound HTTPS. The base integration requires cURL and a Whats360 account with a connected device. Install the companion [Shopaholic adapter](https://github.com/whats360-api/whats360-octobercms-shopaholic) if you use Shopaholic. Other integrations can dispatch events from their own adapters.
+Tested on October CMS 4.4.15. Requires October CMS 4.4, PHP 8.2 or newer, and outbound HTTPS. The base integration requires cURL and a Whats360 account with a connected device. Install the companion [Shopaholic adapter](https://github.com/whats360-api/whats360-octobercms-shopaholic) if you use Shopaholic. Other integrations can dispatch events from their own adapters.
 
 ## Install
 
