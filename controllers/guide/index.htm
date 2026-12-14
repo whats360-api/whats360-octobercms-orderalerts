@@ -1,18 +1,19 @@
-<?php $pdf = 'https://github.com/whats360-api/whats360-octobercms-plugin/blob/main/docs/1-whats360-order-alerts-ar.pdf'; ?>
+<?php $pdf = 'https://github.com/whats360-api/whats360-octobercms-orderalerts/blob/main/docs/whats360-order-alerts-ar.pdf'; ?>
 <div dir="rtl" style="max-width:900px;line-height:1.9;font-size:14px">
     <h2 style="margin-top:0">دليل الاستخدام السريع</h2>
     <p>
         البلجن بيبني رسالة واتساب قصيرة من بيانات الأوردر ويسلّمها لحسابك في Whats360.
         مفيش أي رسالة بتخرج قبل ما تحفظ التوكن وتشغّل الحدث اللي عايزه.
         <a href="<?= $pdf ?>" target="_blank" rel="noopener"><strong>الدليل المصوّر الكامل (PDF)</strong></a>
+        <a href="https://github.com/whats360-api/whats360-octobercms-shopaholic/blob/main/docs/whats360-shopaholic-ar.pdf" target="_blank" rel="noopener">دليل محوّل Shopaholic (PDF)</a>
     </p>
     <h3>1. الإعدادات</h3>
-    <p>من <strong>Settings ← Misc ← Whats360 Order Alerts</strong>:</p>
+    <p>من <strong>Settings ← Whats360 ← Whats360 Order Alerts</strong>:</p>
     <table class="table table-striped" style="width:100%">
         <thead><tr><th style="width:28%">الحقل</th><th>الشرح</th></tr></thead>
         <tbody>
-        <tr><td>API token</td><td>توكن حسابك من لوحة Whats360. بيتحفظ مشفّر، والخانة بتبان فاضية بعد الحفظ.</td></tr>
-        <tr><td>Device</td><td>الـinstance id من لوحة Whats360 (مثلاً <code>whats360user</code>)، مش رقم تليفون.</td></tr>
+        <tr><td>API token</td><td>توكن حسابك من لوحة Whats360. الخانة بتبان فاضية بعد الحفظ. ما تشاركش قيمة التوكن.</td></tr>
+        <tr><td>Device</td><td>الـinstance id من لوحة Whats360 (زي <code>demo-device</code>)، مش رقم تليفون.</td></tr>
         <tr><td>Service address</td><td>الافتراضي <code>https://whats360.live/api/v1</code>.</td></tr>
         <tr><td>Country code</td><td>أرقام بتتضاف قبل رقم محلي يبدأ بـ<code>0</code>.</td></tr>
         <tr><td>Timeout</td><td>أقصى مدة لنداء HTTP واحد. الافتراضي 20 ثانية.</td></tr>

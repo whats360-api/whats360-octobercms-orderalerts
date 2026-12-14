@@ -66,14 +66,14 @@
   "commands": [
     "whats360:alerts:send"
   ],
-  "screens": [
-    "settings:connection",
-    "settings:delivery",
-    "settings:events",
-    "settings:messages",
-    "settings:status-map",
-    "log:messages"
-  ],
+  "screens": {
+    "settings": "docs/images/connection.png",
+    "events": "docs/images/events.png",
+    "templates": "docs/images/templates.png",
+    "mapping": "docs/images/mapping.png",
+    "messages": "docs/images/message-log.png",
+    "guide": "docs/images/usage-guide.png"
+  },
   "secrets": {
     "stored": [
       "api_token"
@@ -85,5 +85,10 @@
       "this repository"
     ]
   },
-  "icon": "assets/images/icon.png"
+  "icon": "assets/images/icon.png",
+  "documentation": {
+    "ar": "docs/ar/screens.md",
+    "en": "docs/en/screens.md",
+    "pdf": "docs/whats360-order-alerts-ar.pdf"
+  }
 }
