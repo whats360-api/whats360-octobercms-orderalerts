@@ -1,0 +1,23 @@
+{
+    "name": "whats360/orderalerts",
+    "type": "october-plugin",
+    "description": "Sends a Whats360 WhatsApp alert when a shop order is created or its status changes. Base engine for store adapters; the message log and retry queue live here.",
+    "keywords": ["october", "octobercms", "whatsapp", "notifications", "orders"],
+    "license": "GPL-3.0-or-later",
+    "authors": [
+        {
+            "name": "Whats360",
+            "email": "info@whats360.live",
+            "homepage": "https://whats360.live"
+        }
+    ],
+    "require": {
+        "october/system": ">=3.0",
+        "php": ">=8.1"
+    },
+    "autoload": {
+        "psr-4": {
+            "Whats360\\OrderAlerts\\": ""
+        }
+    }
+}
