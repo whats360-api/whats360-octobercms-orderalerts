@@ -1,5 +1,5 @@
 {
-    "name": "whats360/order-alerts-plugin",
+    "name": "whats360/orderalerts-plugin",
     "type": "october-plugin",
     "description": "Sends a WhatsApp message when an order is created or its status changes. Includes the Shopaholic and OFFLINE Mall adapters.",
     "license": "GPL-3.0-or-later",
