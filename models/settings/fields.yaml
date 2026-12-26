@@ -1,5 +1,9 @@
 tabs:
     fields:
+        about_section:
+            label: whats360.orderalerts::lang.settings.about
+            type: section
+            comment: whats360.orderalerts::lang.notice.unofficial
         connection_section:
             label: whats360.orderalerts::lang.settings.connection
             type: section
@@ -32,7 +36,7 @@ tabs:
             label: whats360.orderalerts::lang.settings.timeout
             type: number
             span: right
-            default: 20
+            default: 5
 
         delivery_section:
             label: whats360.orderalerts::lang.settings.delivery
@@ -41,7 +45,7 @@ tabs:
             label: whats360.orderalerts::lang.settings.send_immediately
             type: switch
             span: left
-            default: true
+            default: false
             comment: whats360.orderalerts::lang.settings.send_immediately_comment
         max_attempts:
             label: whats360.orderalerts::lang.settings.max_attempts
@@ -54,6 +58,12 @@ tabs:
             span: left
             default: 5
             comment: whats360.orderalerts::lang.settings.retry_delay_comment
+        retention_days:
+            label: whats360.orderalerts::lang.settings.retention_days
+            type: number
+            span: right
+            default: 90
+            comment: whats360.orderalerts::lang.settings.retention_days_comment
 
         events_section:
             label: whats360.orderalerts::lang.settings.events

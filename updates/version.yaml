@@ -1,3 +1,11 @@
 1.0.1:
     - 'First version of Whats360 Order Alerts'
     - create_tables.php
+1.1.0:
+    - 'One plugin for the base and both store adapters'
+    - 'Recipient numbers live in the plugin table, not in RainLab.User'
+    - 'Duplicate-safe queue: a failed or skipped alert is reused, never re-inserted'
+    - 'Sending during the order save is off by default'
+    - 'English by default, Arabic translation, and a log retention setting'
+    - create_recipients_table.php
+    - add_log_retention_index.php

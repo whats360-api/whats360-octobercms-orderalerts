@@ -1,0 +1,102 @@
+<div style="max-width:900px;line-height:1.9;font-size:14px">
+    <h2 style="margin-top:0">Quick usage guide</h2>
+
+    <div style="border:1px solid #e0b4b4;background:#fdf2f2;padding:14px 16px;margin:0 0 18px">
+        <strong>This is not the official WhatsApp Business Platform.</strong>
+        <p style="margin:8px 0 0">
+            Whats360 sends through a WhatsApp number that you connect to your own Whats360 account.
+            That connection is unofficial: it is not Meta's WhatsApp Business Platform, and WhatsApp does not allow it.
+            WhatsApp can restrict or ban the number you use, at any time and without warning.
+            Use a number you can afford to lose, and only message people who expect to hear from you.
+        </p>
+    </div>
+
+    <p>
+        The plugin builds a short WhatsApp message from the order and hands it to your Whats360 account.
+        Nothing is sent until you save a token and switch on the event you want.
+    </p>
+
+    <h3>1. Settings</h3>
+    <p>Under <strong>Settings &rarr; Whats360 &rarr; Whats360 Order Alerts</strong>:</p>
+    <table class="table table-striped" style="width:100%">
+        <thead><tr><th style="width:28%">Field</th><th>What it does</th></tr></thead>
+        <tbody>
+        <tr><td>API token</td><td>Your account token from the Whats360 dashboard. The box shows empty after saving. Never share the token.</td></tr>
+        <tr><td>Device</td><td>The instance id from the Whats360 dashboard (for example <code>demo-device</code>), not a phone number.</td></tr>
+        <tr><td>Service address</td><td>Defaults to <code>https://whats360.live/api/v1</code>.</td></tr>
+        <tr><td>Country code</td><td>Added in front of a local number that starts with <code>0</code>.</td></tr>
+        <tr><td>Allow a local service address</td><td>Bypasses the address guards for an isolated test install only. Leave it off in production.</td></tr>
+        <tr><td>Timeout</td><td>Longest wait for one HTTP call. Default 5 seconds.</td></tr>
+        <tr><td>Send immediately</td><td>Off by default. Off means the alert waits in the queue and the scheduler sends it, so saving an order never waits for the service. On means a short attempt during the save, capped at 5 seconds.</td></tr>
+        <tr><td>Attempts / Minutes between attempts</td><td>How many tries, and the growing wait between them.</td></tr>
+        <tr><td>Keep log rows for (days)</td><td>The log keeps recipient numbers and message text. Rows older than this are deleted once a day. 0 keeps them forever.</td></tr>
+        </tbody>
+    </table>
+
+    <h3>2. The six events</h3>
+    <ul>
+        <li><code>order_created</code> &mdash; a new order is saved.</li>
+        <li><code>order_confirmed</code> / <code>order_shipped</code> / <code>order_delivered</code> / <code>order_cancelled</code> / <code>order_refunded</code> &mdash; from the status map.</li>
+    </ul>
+    <p>
+        One plugin carries both store adapters. The Shopaholic adapter switches itself on when Orders for Shopaholic is installed;
+        the OFFLINE Mall adapter does the same for Mall. On a site with neither, the plugin still installs, keeps its settings,
+        its queue and its log, and simply has nothing to listen to.
+    </p>
+
+    <h3>3. Order status map</h3>
+    <p>One line per status, written <code>code=event_key</code>. Shopaholic example:</p>
+    <pre style="direction:ltr;text-align:left">processing=order_confirmed
+shipped=order_shipped
+delivered=order_delivered
+cancelled=order_cancelled
+refunded=order_refunded</pre>
+    <p>Mall uses the <code>mall:</code> prefix and matches the state id first. Creation needs no map entry.</p>
+
+    <h3>4. Placeholders in the message</h3>
+    <table class="table table-striped" style="width:100%">
+        <thead><tr><th style="width:34%">Placeholder</th><th>Value</th></tr></thead>
+        <tbody>
+        <tr><td><code>{order_number}</code></td><td>The order number as the store shows it.</td></tr>
+        <tr><td><code>{order_total}</code></td><td>The total, two decimals, without a currency symbol.</td></tr>
+        <tr><td><code>{order_currency}</code></td><td>The currency code on the order.</td></tr>
+        <tr><td><code>{customer_name}</code></td><td>The customer name from the order or the account.</td></tr>
+        <tr><td><code>{site_name}</code></td><td>The multisite name, or the app name.</td></tr>
+        <tr><td><code>{order_status}</code></td><td>The order status code at the moment of the event.</td></tr>
+        <tr><td><code>{order_url}</code></td><td>Both adapters leave it empty.</td></tr>
+        </tbody>
+    </table>
+
+    <h3>5. Recipients</h3>
+    <p>
+        Under <strong>Whats360 &rarr; Recipients</strong> you can save the WhatsApp number that belongs to one store account.
+        The number is kept in the plugin's own table, keyed by the store user id, so the plugin never adds a column to another
+        plugin's table. An order's own phone field wins over this entry, and the customer record is the last fallback.
+    </p>
+
+    <h3>6. The message log and troubleshooting</h3>
+    <p>
+        <code>queued</code> waiting, <code>sent</code> the service accepted the request, <code>failed</code> out of attempts,
+        <code>skipped</code> no recipient. The log is read only, 30 rows per page. A retry waits the base delay multiplied by
+        the attempts already made. The same event, order, recipient and text is never queued twice: a row that failed or was
+        skipped is reused when the same alert comes back.
+    </p>
+    <table class="table table-striped" style="width:100%">
+        <thead><tr><th style="width:34%">What you see</th><th>What to do</th></tr></thead>
+        <tbody>
+        <tr><td>The token box is empty after saving</td><td>Normal. Type a new token only to replace it.</td></tr>
+        <tr><td><code>instance not found</code></td><td>The Device field holds a phone number instead of the instance id.</td></tr>
+        <tr><td><code>cURL error 7</code></td><td>The host blocks outbound connections. Check outbound access and DNS before changing the address.</td></tr>
+        <tr><td>The row stays <code>queued</code></td><td>Check the scheduler and the next attempt time. Run <code>php artisan whats360:alerts:send --limit=25</code> after checking which rows are due.</td></tr>
+        <tr><td>No message for a new order</td><td>The event is off, or the expected recipient is missing. Check Recipients and the adapter's phone field.</td></tr>
+        </tbody>
+    </table>
+
+    <p style="margin-top:18px">
+        Every notification is logged under <strong>Whats360 &rarr; Message Log</strong>.
+        Messages are plain text: no Meta templates, no Phone Number ID.
+    </p>
+    <p>
+        <a href="https://github.com/whats360-api/whats360-octobercms-plugin/blob/main/docs/en/live-walkthrough.md" target="_blank" rel="noopener"><strong>Full illustrated walkthrough (English)</strong></a>
+    </p>
+</div>

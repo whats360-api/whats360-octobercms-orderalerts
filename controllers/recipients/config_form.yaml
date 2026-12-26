@@ -1,0 +1,10 @@
+name: whats360.orderalerts::lang.recipients.title
+form: $/whats360/orderalerts/models/recipient/fields.yaml
+modelClass: Whats360\OrderAlerts\Models\Recipient
+defaultRedirect: whats360/orderalerts/recipients
+create:
+    title: whats360.orderalerts::lang.recipients.create
+    redirect: whats360/orderalerts/recipients/update/:id
+update:
+    title: whats360.orderalerts::lang.recipients.update
+    redirect: whats360/orderalerts/recipients

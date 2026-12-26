@@ -10,6 +10,13 @@ use Whats360\OrderAlerts\Models\Settings;
 final class Sender
 {
     /**
+     * The longest an alert may wait while an order is being saved. A store
+     * owner who turns on "send immediately" gets a short attempt, not a stalled
+     * checkout.
+     */
+    const INLINE_TIMEOUT = 5;
+
+    /**
      * Why an address may not be used, or null when it may.
      *
      * The token travels with every request, so the request has to be encrypted
@@ -56,8 +63,11 @@ final class Sender
 
     /**
      * Try one queued message. Returns true when the service accepted it.
+     *
+     * $iTimeoutOverride is used for the attempt made while an order is being
+     * saved, which must stay short.
      */
-    public static function send(Message $obMessage): bool
+    public static function send(Message $obMessage, ?int $iTimeoutOverride = null): bool
     {
         $sBase = (string) Settings::get('base_url', Api::DEFAULT_BASE);
         $sDevice = trim((string) Settings::get('device_id', ''));
@@ -73,10 +83,16 @@ final class Sender
             return self::fail($obMessage, 0, 'No device is chosen.', $iMaxAttempts);
         }
 
+        $iTimeout = max(1, (int) Settings::get('timeout', self::INLINE_TIMEOUT));
+
+        if ($iTimeoutOverride !== null) {
+            $iTimeout = min($iTimeout, max(1, $iTimeoutOverride));
+        }
+
         $obApi = new Api(
             (string) Settings::get('api_token', ''),
             $sBase,
-            (int) Settings::get('timeout', 20),
+            $iTimeout,
             (bool) Settings::get('allow_local_endpoint', false)
         );
         $arResult = $obApi->sendText($sDevice, Phone::jid($obMessage->recipient), (string) $obMessage->message);

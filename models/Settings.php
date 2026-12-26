@@ -5,7 +5,7 @@ use Whats360\OrderAlerts\Classes\Events;
 
 /**
  * The plugin settings: how to reach the service, what to say for each event,
- * and which store status means which event.
+ * which store status means which event, and how long the log is kept.
  */
 class Settings extends Model
 {
@@ -21,6 +21,24 @@ class Settings extends Model
     public static function enabled(string $sEventKey): bool
     {
         return (bool) self::get(Events::settingKey($sEventKey), $sEventKey === Events::ORDER_CREATED);
+    }
+
+    /**
+     * Whether an alert may be sent while the order is being saved. Off by
+     * default: the queue and the scheduler do the sending, so saving an order
+     * never waits for another server.
+     */
+    public static function sendImmediately(): bool
+    {
+        return (bool) self::get('send_immediately', false);
+    }
+
+    /**
+     * How many days the message log keeps a row. 0 keeps everything.
+     */
+    public static function retentionDays(): int
+    {
+        return (int) self::get('retention_days', 90);
     }
 
     /**

@@ -1,0 +1,15 @@
+columns:
+    id:
+        label: whats360.orderalerts::lang.log.id
+        width: 60px
+    user_id:
+        label: whats360.orderalerts::lang.recipients.user_id
+        width: 140px
+        searchable: true
+    phone:
+        label: whats360.orderalerts::lang.recipients.phone
+        searchable: true
+    updated_at:
+        label: whats360.orderalerts::lang.log.created_at
+        type: datetime
+        width: 160px

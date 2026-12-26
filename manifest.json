@@ -2,17 +2,17 @@
   "schema": 1,
   "name": "Whats360 Order Alerts",
   "id": "Whats360.OrderAlerts",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "author": {
     "name": "Whats360",
-    "code": "whats360",
+    "code": "Whats360",
     "email": "info@whats360.live",
     "website": "https://whats360.live"
   },
   "license": "GPL-3.0-or-later",
   "platform": {
     "name": "October CMS",
-    "requires": "4.4.x",
+    "requires": "4.x",
     "php": ">=8.2"
   },
   "namespace": "Whats360\\OrderAlerts",
@@ -21,15 +21,6 @@
       "id": "Whats360.OrderAlerts",
       "path": "plugins/whats360/orderalerts",
       "requires": []
-    },
-    {
-      "id": "Whats360.Shopaholic",
-      "path": "plugins/whats360/shopaholic",
-      "requires": [
-        "Whats360.OrderAlerts",
-        "Lovata.Shopaholic",
-        "Lovata.OrdersShopaholic"
-      ]
     }
   ],
   "events": [
@@ -61,19 +52,23 @@
     "note": "instance_id is the account's instance name as the API lists it (GET /instances), not the phone number and not the device's display name."
   },
   "tables": [
-    "whats360_order_alerts_messages"
+    "whats360_order_alerts_messages",
+    "whats360_order_alerts_recipients"
   ],
   "commands": [
-    "whats360:alerts:send"
+    "whats360:alerts:send",
+    "whats360:alerts:prune"
   ],
-  "screens": {
-    "settings": "docs/images/connection.png",
-    "events": "docs/images/events.png",
-    "templates": "docs/images/templates.png",
-    "mapping": "docs/images/mapping.png",
-    "messages": "docs/images/message-log.png",
-    "guide": "docs/images/usage-guide.png"
-  },
+  "screens": [
+    "settings:connection",
+    "settings:delivery",
+    "settings:events",
+    "settings:messages",
+    "settings:status-map",
+    "settings:retention",
+    "log:messages",
+    "recipients:list"
+  ],
   "secrets": {
     "stored": [
       "api_token"
@@ -85,10 +80,17 @@
       "this repository"
     ]
   },
-  "icon": "assets/images/icon.png",
-  "documentation": {
-    "ar": "docs/ar/screens.md",
-    "en": "docs/en/screens.md",
-    "pdf": "docs/whats360-order-alerts-ar.pdf"
+  "adapters": {
+    "Shopaholic": {
+      "class": "Whats360\\OrderAlerts\\Classes\\Adapters\\Shopaholic",
+      "switched_on_when": "Lovata.OrdersShopaholic is installed"
+    },
+    "Mall": {
+      "class": "Whats360\\OrderAlerts\\Classes\\Adapters\\Mall",
+      "switched_on_when": "OFFLINE.Mall is installed"
+    }
+  },
+  "notice": {
+    "unofficial_whatsapp": "Whats360 sends through a WhatsApp number connected to the store owner's Whats360 account. That connection is not Meta's official WhatsApp Business Platform; WhatsApp does not allow it and can restrict or ban the number used."
   }
 }

@@ -1,0 +1,92 @@
+<div dir="rtl" style="max-width:900px;line-height:1.9;font-size:14px">
+    <h2 style="margin-top:0">دليل الاستخدام السريع</h2>
+
+    <div style="border:1px solid #e0b4b4;background:#fdf2f2;padding:14px 16px;margin:0 0 18px">
+        <strong>ده مش WhatsApp Business Platform الرسمي.</strong>
+        <p style="margin:8px 0 0">
+            Whats360 بيبعت من رقم واتساب بتربطه بحسابك في Whats360. الربط ده غير رسمي: مش WhatsApp Business Platform بتاع ميتا،
+            وواتساب مش بيسمح بيه. واتساب ممكن يقيّد أو يحظر الرقم اللي بتستخدمه، في أي وقت ومن غير إنذار.
+            استخدم رقم تقدر تخسره، وابعت بس لناس مستنية رسايلك.
+        </p>
+    </div>
+
+    <p>
+        البلجن بيبني رسالة واتساب قصيرة من بيانات الأوردر ويسلّمها لحسابك في Whats360.
+        مفيش أي رسالة بتخرج قبل ما تحفظ التوكن وتشغّل الحدث اللي عايزه.
+    </p>
+
+    <h3>1. الإعدادات</h3>
+    <p>من <strong>Settings ← Whats360 ← Whats360 Order Alerts</strong>:</p>
+    <table class="table table-striped" style="width:100%">
+        <thead><tr><th style="width:28%">الحقل</th><th>الشرح</th></tr></thead>
+        <tbody>
+        <tr><td>API token</td><td>توكن حسابك من لوحة Whats360. الخانة بتبان فاضية بعد الحفظ. ما تشاركش قيمة التوكن.</td></tr>
+        <tr><td>Device</td><td>الـinstance id من لوحة Whats360 (زي <code>demo-device</code>)، مش رقم تليفون.</td></tr>
+        <tr><td>Service address</td><td>الافتراضي <code>https://whats360.live/api/v1</code>.</td></tr>
+        <tr><td>Country code</td><td>أرقام بتتضاف قبل رقم محلي يبدأ بـ<code>0</code>.</td></tr>
+        <tr><td>Allow a local service address</td><td>يتجاوز حماية عنوان الخدمة في بيئة اختبار معزولة فقط. سيبه مقفول في الإنتاج.</td></tr>
+        <tr><td>Timeout</td><td>أقصى مدة لنداء HTTP واحد. الافتراضي 5 ثواني.</td></tr>
+        <tr><td>Send immediately</td><td>مقفول افتراضيًا. وانت مقفول، التنبيه بيستنى في الطابور والجدولة هي اللي بتبعت، فحفظ الأوردر مش بيستنى الخدمة. لو شغّلته، المحاولة بتحصل في 5 ثواني كحد أقصى.</td></tr>
+        <tr><td>Attempts / Minutes between attempts</td><td>عدد المحاولات والانتظار المتزايد بينها.</td></tr>
+        <tr><td>Keep log rows for (days)</td><td>السجل بيحتفظ بأرقام المستلمين ونصوص الرسائل. الصفوف الأقدم من كده بتتمسح مرة كل يوم. 0 معناها احتفظ بيهم للأبد.</td></tr>
+        </tbody>
+    </table>
+
+    <h3>2. الأحداث الستة</h3>
+    <ul>
+        <li><code>order_created</code> — أوردر جديد بيتحفظ.</li>
+        <li><code>order_confirmed</code> / <code>order_shipped</code> / <code>order_delivered</code> / <code>order_cancelled</code> / <code>order_refunded</code> — حسب خريطة الحالات.</li>
+    </ul>
+    <p>
+        بلجن واحد فيه المحوّلين. محوّل Shopaholic بيشتغل لوحده لما Orders for Shopaholic تكون مثبتة، ومحوّل OFFLINE Mall بيعمل نفس الحاجة مع Mall.
+        على موقع مفيهوش ولا واحد منهم، البلجن بيتثبت عادي وبيعرض إعداداته وطابوره وسجله، بس مش بيسمع على حاجة.
+    </p>
+
+    <h3>3. خريطة حالات الأوردر</h3>
+    <p>سطر لكل حالة مكتوب <code>code=event_key</code>، وده مثال Shopaholic. Mall يستخدم بادئة <code>mall:</code>، والأولوية للمعرّف. الإنشاء مش محتاج خريطة:</p>
+    <pre style="direction:ltr;text-align:left">processing=order_confirmed
+shipped=order_shipped
+delivered=order_delivered
+cancelled=order_cancelled
+refunded=order_refunded</pre>
+
+    <h3>4. المتغيرات في نص الرسالة</h3>
+    <table class="table table-striped" style="width:100%">
+        <thead><tr><th style="width:34%">المتغير</th><th>قيمته</th></tr></thead>
+        <tbody>
+        <tr><td><code>{order_number}</code></td><td>رقم الأوردر زي ما المتجر بيعرضه.</td></tr>
+        <tr><td><code>{order_total}</code></td><td>الإجمالي، رقمين عشريين، من غير رمز العملة.</td></tr>
+        <tr><td><code>{order_currency}</code></td><td>كود العملة على الأوردر.</td></tr>
+        <tr><td><code>{customer_name}</code></td><td>اسم العميل من الأوردر أو من المستخدم.</td></tr>
+        <tr><td><code>{site_name}</code></td><td>اسم الـmultisite أو اسم التطبيق.</td></tr>
+        <tr><td><code>{order_status}</code></td><td>كود حالة الأوردر لحظة الحدث.</td></tr>
+        <tr><td><code>{order_url}</code></td><td>المحوّلان بيرجعوه فاضي.</td></tr>
+        </tbody>
+    </table>
+
+    <h3>5. المستلمون</h3>
+    <p>
+        من <strong>Whats360 ← المستلمون</strong> بتحفظ رقم الواتساب اللي بيخص حساب متجر معيّن.
+        الرقم بيتخزن في جدول البلجن نفسه بمفتاح رقم المستخدم، فالبلجن مابيضيفش عمود في جدول بلجن تاني.
+        رقم الأوردر نفسه بيكسب الأول، وبعدها رقم المستخدم في سجلات المتجر.
+    </p>
+
+    <h3>6. سجل الرسائل وحل المشاكل</h3>
+    <p>
+        <code>queued</code> انتظار، <code>sent</code> قبول طلب الإرسال فقط، <code>failed</code> انتهت المحاولات، <code>skipped</code> الوجهة مفقودة.
+        السجل للقراءة، 30 صف في الصفحة. إعادة المحاولة بعد مدة الأساس مضروبة في المحاولات اللي حصلت.
+        نفس الحدث والأوردر والمستلم والنص مش بيتكرروا: الصف اللي فشل أو اتسجل skipped بيتم إعادة استخدامه لو نفس التنبيه رجع.
+    </p>
+    <table class="table table-striped" style="width:100%">
+        <thead><tr><th style="width:34%">اللي بتشوفه</th><th>تعمل إيه</th></tr></thead>
+        <tbody>
+        <tr><td>خانة التوكن فاضية بعد الحفظ</td><td>طبيعي. اكتب توكن جديد بس لو عايز تستبدله.</td></tr>
+        <tr><td><code>instance not found</code></td><td>خانة Device فيها رقم تليفون بدل الـinstance id.</td></tr>
+        <tr><td><code>cURL error 7</code></td><td>الاستضافة بتقفل الاتصال الخارجي. راجع الاتصال الخارجي وDNS قبل تغيير العنوان.</td></tr>
+        <tr><td>الصف فاضل <code>queued</code></td><td>راجع المجدول وموعد المحاولة. استخدم <code>php artisan whats360:alerts:send --limit=25</code> بعد التحقق من وجهات الصفوف المستحقة.</td></tr>
+        <tr><td>مفيش رسالة لأوردر جديد</td><td>الحدث مقفول، أو الوجهة المتوقعة ناقصة. راجع المستلمين وحقل الرقم في المحوّل.</td></tr>
+        </tbody>
+    </table>
+
+    <p style="margin-top:18px">سجل كل إشعار: <strong>Whats360 ← سجل الرسائل</strong>. الرسائل نص حر، مفيش قوالب ميتا ولا Phone Number ID.</p>
+</div>

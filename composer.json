@@ -1,31 +1,9 @@
 {
-    "name": "whats360/orderalerts-plugin",
+    "name": "whats360/order-alerts-plugin",
     "type": "october-plugin",
-    "description": "Sends a Whats360 WhatsApp alert when a shop order is created or its status changes. Base engine for store adapters; the message log and retry queue live here.",
-    "keywords": [
-        "october",
-        "octobercms",
-        "whatsapp",
-        "notifications",
-        "orders"
-    ],
+    "description": "Sends a WhatsApp message when an order is created or its status changes. Includes the Shopaholic and OFFLINE Mall adapters.",
     "license": "GPL-3.0-or-later",
-    "authors": [
-        {
-            "name": "Whats360",
-            "email": "info@whats360.live",
-            "homepage": "https://whats360.live"
-        }
-    ],
     "require": {
-        "composer/installers": "^1.0 || ^2.0",
-        "october/rain": "^4.4",
-        "php": ">=8.2",
-        "ext-curl": "*"
-    },
-    "autoload": {
-        "psr-4": {
-            "Whats360\\OrderAlerts\\": ""
-        }
+        "composer/installers": "^1.0 || ^2.0"
     }
 }

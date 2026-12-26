@@ -1,0 +1,12 @@
+title: whats360.orderalerts::lang.recipients.title
+list: $/whats360/orderalerts/models/recipient/columns.yaml
+modelClass: Whats360\OrderAlerts\Models\Recipient
+recordUrl: whats360/orderalerts/recipients/update/:id
+noRecordsMessage: whats360.orderalerts::lang.recipients.empty
+recordsPerPage: 30
+showSetup: false
+showCheckboxes: false
+toolbar:
+    buttons: list_toolbar
+    search:
+        prompt: Find a recipient

@@ -1,0 +1,11 @@
+fields:
+    user_id:
+        label: whats360.orderalerts::lang.recipients.user_id
+        type: number
+        span: left
+        comment: whats360.orderalerts::lang.recipients.user_id_comment
+    phone:
+        label: whats360.orderalerts::lang.recipients.phone
+        type: text
+        span: right
+        comment: whats360.orderalerts::lang.recipients.phone_comment
